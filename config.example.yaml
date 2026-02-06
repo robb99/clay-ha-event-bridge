@@ -1,0 +1,18 @@
+subscribe_event_types:
+  - state_changed
+
+rules:
+  - name: Front door opens
+    match:
+      event_type: state_changed
+      entity_id: binary_sensor.front_door
+      to_state: on
+      attributes:
+        device_class: door
+    actions:
+      - type: ha_service
+        domain: tts
+        service: google_translate_say
+        service_data:
+          entity_id: media_player.office
+          message: "Front door opened"
